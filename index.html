@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marelu Shop | Mais vendidos do Mercado Livre por categoria</title>
+<meta name="description" content="Achadinhos e os produtos mais vendidos do Mercado Livre, separados por categoria. Veja o produto e o preço atual direto no Mercado Livre.">
+<meta name="robots" content="index, follow">
+<!-- TROQUE SEUDOMINIO.com.br pelo seu domínio real (aqui e nas 3 linhas og:) -->
+<link rel="canonical" href="https://SEUDOMINIO.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Marelu Shop">
+<meta property="og:title" content="Marelu Shop | Mais vendidos do Mercado Livre">
+<meta property="og:description" content="Achadinhos e os produtos mais vendidos do Mercado Livre, por categoria.">
+<meta property="og:url" content="https://SEUDOMINIO.com.br/">
+<meta property="og:image" content="https://SEUDOMINIO.com.br/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b4a2b">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
+
+<!-- GOOGLE ANALYTICS: remova os comentários e troque G-XXXXXXXXXX pelo seu ID
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+-->
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header-in">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menu" aria-controls="drawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <a class="logo" href="#topo" aria-label="Marelu Shop, início">
+      <svg viewBox="0 0 40 44" width="34" height="38" aria-hidden="true"><path d="M8 14h24l2 26H6z" fill="#ffd60a" stroke="#ffd60a" stroke-linejoin="round" stroke-width="2"/><path d="M14 18v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#ffd60a" stroke-width="3" stroke-linecap="round"/><path d="M15 27l4 4 7-8" fill="none" stroke="#0b4a2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Marelu <b>Shop</b></span>
+    </a>
+    <form class="search" id="searchForm" role="search" autocomplete="off">
+      <label class="sr" for="q">Buscar produtos</label>
+      <input id="q" type="search" placeholder="Busque por produtos, marcas e categorias..." enterkeyhint="search">
+      <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    </form>
+    <nav class="nav" aria-label="Menu principal">
+      <a href="#categorias" class="nav-cat"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Categorias <small>▾</small></a>
+      <a href="#destaques"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.2 1 2 2 2-.5-3 0-5 1-8z"/></svg>Destaques</a>
+      <a href="#produtos" data-view="all"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z"/></svg>Mais Vendidos</a>
+      <a href="#produtos" id="favNav" data-view="fav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>Favoritos <span class="badge" id="favCount">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<div class="drawer-bg" id="drawerBg" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head"><b>Menu</b><button class="icon-btn" id="drawerClose" aria-label="Fechar menu">✕</button></div>
+  <a href="#categorias">Categorias</a>
+  <a href="#produtos" data-view="all">Mais vendidos</a>
+  <a href="#produtos" data-view="fav">♥ Favoritos</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#privacidade">Política de privacidade</a>
+  <p class="drawer-note">Este site contém links de afiliado. As compras são feitas diretamente no Mercado Livre.</p>
+</aside>
+
+<main id="topo">
+  <!-- BANNER: coloque sua arte em assets/banner.jpg (desktop) e assets/banner-mobile.jpg (celular) -->
+  <section class="hero" aria-label="Destaque">
+    <picture class="hero-art">
+      <source media="(max-width: 700px)" srcset="assets/banner-mobile.jpg">
+      <img src="assets/banner.jpg" alt="Achadinhos, ofertas e os produtos mais desejados" width="1920" height="600" fetchpriority="high" id="bannerImg">
+    </picture>
+    <div class="hero-empty" id="bannerEmpty">
+      <span>ESPAÇO DO BANNER</span>
+      <small>Desktop: assets/banner.jpg (1920×600 px) · Celular: assets/banner-mobile.jpg (750×900 px)</small>
+    </div>
+    <div class="wrap hero-txt">
+      <h1>Achadinhos, ofertas e os <em>produtos mais desejados</em></h1>
+      <p>Tecnologia, casa, cozinha, bem-estar e muito mais, direto dos mais vendidos do Mercado Livre.</p>
+      <a class="btn-yellow" href="#produtos">Ver mais vendidos <span aria-hidden="true">›</span></a>
+    </div>
+  </section>
+
+  <section class="cats" id="categorias" aria-labelledby="catTitle">
+    <div class="wrap cats-in">
+      <h2 id="catTitle">Compre por <br>Categoria</h2>
+      <div class="cat-row" id="catRow"></div>
+    </div>
+  </section>
+
+  <section class="top" id="destaques" aria-labelledby="topTitle" hidden>
+    <div class="wrap">
+      <div class="top-h"><h2 id="topTitle"><span class="ico-y">★</span> Nº 1 em cada categoria</h2><a href="#produtos" class="more">Ver todos os mais vendidos ›</a></div>
+      <div class="top-row" id="topRow"></div>
+    </div>
+  </section>
+
+  <div class="wrap layout" id="produtos">
+    <div class="sheet-bg" id="sheetBg" hidden></div>
+    <aside class="filters" id="filters" aria-label="Filtros">
+      <div class="filters-head">
+        <span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Filtrar produtos</span>
+        <button class="icon-btn sheet-close" id="sheetClose" aria-label="Fechar filtros">✕</button>
+      </div>
+      <fieldset>
+        <legend>Categoria</legend>
+        <div id="catChecks"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Faixa de preço</legend>
+        <div class="price-row">
+          <label>De<input id="pMin" inputmode="numeric" placeholder="R$ 0"></label>
+          <label>Até<input id="pMax" inputmode="numeric" placeholder="R$ 5.000"></label>
+        </div>
+        <div class="chips" id="priceChips">
+          <button type="button" data-min="" data-max="50">Até R$ 50</button>
+          <button type="button" data-min="50" data-max="150">R$ 50–150</button>
+          <button type="button" data-min="150" data-max="500">R$ 150–500</button>
+          <button type="button" data-min="500" data-max="">Acima de R$ 500</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Outros</legend>
+        <label class="check"><input type="checkbox" id="onlyFav"> Só meus favoritos</label>
+      </fieldset>
+      <div class="filters-actions">
+        <button type="button" class="btn-ghost" id="clearBtn">Limpar</button>
+        <button type="button" class="btn-green sheet-apply" id="applyBtn">Ver produtos</button>
+      </div>
+    </aside>
+
+    <section class="results" aria-live="polite">
+      <div class="toolbar">
+        <button class="btn-filter" id="filterBtn" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>
+          Filtrar <span class="badge" id="filterBadge" hidden>0</span>
+        </button>
+        <label class="sort">Ordenar
+          <select id="sort">
+            <option value="rank">Ranking do Mercado Livre</option>
+            <option value="asc">Menor preço</option>
+            <option value="desc">Maior preço</option>
+          </select>
+        </label>
+      </div>
+      <div class="section-intro" id="intro">
+        <h2>Mais vendidos no Mercado Livre</h2>
+        <p>Fonte: <a href="https://www.mercadolivre.com.br/mais-vendidos" target="_blank" rel="nofollow noopener">mercadolivre.com.br/mais-vendidos</a> · Atualizado em <span id="updDate">--/--</span></p>
+      </div>
+      <div id="out"></div>
+    </section>
+  </div>
+
+  <section class="trust" aria-label="Como funciona">
+    <div class="wrap trust-in">
+      <div><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>Compra segura</b><small>Você finaliza direto no Mercado Livre</small></div>
+      <div><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14l-2 2a3.5 3.5 0 0 1-5-5l3-3a3.5 3.5 0 0 1 5 0M14 10l2-2a3.5 3.5 0 0 1 5 5l-3 3a3.5 3.5 0 0 1-5 0"/></svg><b>Links oficiais</b><small>Todo botão leva ao anúncio no Mercado Livre</small></div>
+      <div><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Preço com data</b><small>Mostramos quando consultamos. Confira o atual no anúncio</small></div>
+      <div><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg><b>Sem cadastro</b><small>Sem login, sem carrinho, sem pagamento aqui</small></div>
+    </div>
+  </section>
+
+  <section class="info" id="sobre">
+    <div class="wrap">
+      <h2>Sobre a Marelu Shop</h2>
+      <p>A Marelu Shop é uma vitrine de achadinhos que reúne os produtos mais vendidos do Mercado Livre, organizados pelas mesmas categorias do Mercado Livre, para facilitar sua busca. Não vendemos nada aqui: ao clicar em um produto, você é levado ao anúncio no Mercado Livre, onde preço, frete, estoque, garantia e pagamento são os do anúncio.</p>
+      <p>Os preços exibidos são os que vimos na data indicada em cada card e podem mudar a qualquer momento. Por isso, use sempre o botão “Ver preço atual no Mercado Livre”.</p>
+    </div>
+  </section>
+
+  <section class="info alt" id="privacidade">
+    <div class="wrap">
+      <h2>Política de privacidade</h2>
+      <p><b>Dados que coletamos.</b> Este site não tem cadastro, login, carrinho nem pagamento e não pede seus dados pessoais. Seus favoritos ficam salvos apenas no seu navegador (armazenamento local) e não são enviados para nós.</p>
+      <p><b>Estatísticas.</b> Podemos usar o Google Analytics para medir visitas de forma agregada (páginas vistas, tipo de aparelho). Ele pode usar cookies. Você pode bloquear cookies nas configurações do navegador.</p>
+      <p><b>Links de afiliado.</b> Os links levam ao Mercado Livre, que tem política de privacidade própria. Podemos receber comissão por compras feitas pelos links, sem custo extra para você.</p>
+      <p><b>Contato.</b> Dúvidas sobre esta política: <a href="mailto:contato@SEUDOMINIO.com.br">contato@SEUDOMINIO.com.br</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="f-brand">
+      <a class="logo" href="#topo"><span>Marelu <b>Shop</b></span></a>
+      <p>Achadinhos e os produtos mais vendidos do Mercado Livre em um só lugar.</p>
+    </div>
+    <div class="f-col"><h3>Institucional</h3><a href="#sobre">Sobre a Marelu Shop</a><a href="#privacidade">Política de privacidade</a></div>
+    <div class="f-col"><h3>Navegue</h3><a href="#categorias">Categorias</a><a href="#produtos">Mais vendidos</a></div>
+    <div class="f-col"><h3>Confiança</h3><span>✔ Compra feita no Mercado Livre</span><span>✔ Sem cadastro neste site</span><span>✔ Preços com data de consulta</span></div>
+  </div>
+  <div class="wrap footer-legal">
+    <p><b>Este site contém links de afiliado.</b> Podemos receber comissão por compras feitas pelos links, sem custo extra pra você. As compras são feitas diretamente no Mercado Livre.</p>
+    <p class="f-ver">Versão 3 · 10 produtos por categoria.</p><p>Marelu Shop não é o Mercado Livre. Mercado Livre e as imagens dos produtos pertencem aos seus respectivos titulares.</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Voltar ao topo" hidden>↑</button>
+<script src="assets/js/app.js?v=3" defer></script>
+</body>
+</html>
